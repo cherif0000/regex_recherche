@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="POST" id="form">
+  <div class="container">
+    <p>Nom</p>
+    <input type="text" id="nom">
+
+    <p>Email</p>
+    <input type="text" id="email">
+
+    <p>Mot de passe</p>
+    <input type="text" id="password">
+
+    <br><br>
+    <button type="submit">Envoyer</button>
+  </div>
+</form>
+
+</body>
+</html>
+
+<script>
+const form = document.getElementById("form");
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const nom = document.getElementById("nom").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  // vérifier champs vides
+  if (nom === "" || email === "" || password === "") {
+    alert("Tous les champs sont obligatoires");
+    return;
+  }
+
+  // vérifier email (regex)
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    alert("Adresse email invalide");
+    return;
+  }
+  // vérifier longueur mot de passe
+    const passwordRegex = /^.{8,}$/;
+  if (!passwordRegex.test(password)) {
+    alert("Le mot de passe doit contenir au moins 8 caractères");
+    return;
+  }
+});
+</script>
